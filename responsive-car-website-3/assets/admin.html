@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Lamborghini</title>
+  <style>
+    link href=indexhtml rel=icon type=image/x-icon
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      height: 100vh;
+      background: #111;
+      color: #fff;
+      position: fixed;
+      top: 0;
+      left: 0;
+      padding-top: 20px;
+    }
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 22px;
+      color: #FFD700;
+    }
+    .sidebar a {
+      display: block;
+      padding: 12px 20px;
+      color: #fff;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .sidebar a:hover {
+      background: #FFD700;
+      color: #111;
+    }
+
+    /* Main content */
+    .main-content {
+      margin-left: 220px;
+      padding: 20px;
+    }
+
+    .topbar {
+      background: #fff;
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .topbar h1 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    /* Forms */
+    .card {
+      background: #fff;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .card h2 {
+      margin-top: 0;
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+    .card input, .card textarea, .card button {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    .card button {
+      background: #FFD700;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .card button:hover {
+      background: #e6c200;
+    }
+
+    /* Models table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    table, th, td {
+      border: 1px solid #ddd;
+    }
+    th, td {
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: #f8f8f8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Admin Panel</h2>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#add-model">Add Model</a>
+    <a href="#manage-models">Manage Models</a>
+    <a href="#settings">Settings</a>
+  </div>
+
+  <!-- Main content -->
+  <div class="main-content">
+    <div class="topbar">
+      <h1>Welcome, Admin</h1>
+      <button style="padding:8px 15px;border:none;background:#111;color:#fff;border-radius:5px;">Logout</button>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="card" id="dashboard">
+      <h2>Dashboard Overview</h2>
+      <p>Total Models: <b>3</b></p>
+      <p>New Orders: <b>5</b></p>
+      <p>Users Online: <b>12</b></p>
+    </div>
+
+    <!-- Add Model -->
+    <div class="card" id="add-model">
+      <h2>Add New Car Model</h2>
+      <form id="addModelForm">
+        <input type="text" id="carName" placeholder="Car Name" required><br>
+        <input type="text" id="carPrice" placeholder="Price" required><br>
+        <input type="text" id="carImage" placeholder="Image URL" required><br>
+        <textarea id="carDescription" placeholder="Description"></textarea><br>
+        <button type="submit">Add Model</button>
+      </form>
+    </div>
+
+    <!-- Manage Models -->
+    <div class="card" id="manage-models">
+      <h2>Existing Models</h2>
+      <table id="modelsTable">
+        <tr>
+          <th>Model</th>
+          <th>Price</th>
+          <th>Action</th>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Settings -->
+    <div class="card" id="settings">
+      <h2>Settings</h2>
+      <p>Manage admin preferences here.</p>
+    </div>
+  </div>
+
+  <script>
+    // Add Model to localStorage
+    document.getElementById("addModelForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("carName").value;
+      const price = document.getElementById("carPrice").value;
+      const image = document.getElementById("carImage").value;
+      const description = document.getElementById("carDescription").value;
+
+      const newModel = { name, price, image, description };
+
+      let models = JSON.parse(localStorage.getItem("models")) || [];
+      models.push(newModel);
+      localStorage.setItem("models", JSON.stringify(models));
+
+      alert("Car model added successfully!");
+      this.reset();
+      loadModels();
+    });
+
+    // Load models from localStorage
+    function loadModels() {
+      const modelsTable = document.getElementById("modelsTable");
+      const models = JSON.parse(localStorage.getItem("models")) || [];
+
+      modelsTable.innerHTML = `
+        <tr>
+          <th>Model</th>
+          <th>Price</th>
+          <th>Action</th>
+        </tr>
+      `;
+
+      models.forEach((m, i) => {
+        const row = `
+          <tr>
+            <td>${m.name}</td>
+            <td>${m.price}</td>
+            <td>
+              <button onclick="deleteModel(${i})">Delete</button>
+            </td>
+          </tr>
+        `;
+        modelsTable.innerHTML += row;
+      });
+    }
+
+    // Delete model
+    function deleteModel(index) {
+      let models = JSON.parse(localStorage.getItem("models")) || [];
+      models.splice(index, 1);
+      localStorage.setItem("models", JSON.stringify(models));
+      loadModels();
+    }
+
+    document.addEventListener("DOMContentLoaded", loadModels);
+  </script>
+
+</body>
+</html>

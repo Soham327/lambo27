@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lamborghini Showcase | Login</title>
+  <link rel="stylesheet" href="index.html">
+  <style>
+    body {
+      background: linear-gradient(to right, #000000, #434343);
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .login-container {
+      display: flex;
+      width: 850px;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 25px rgba(0,0,0,0.4);
+    }
+    .welcome {
+      flex: 1;
+      background: linear-gradient(to bottom right, #ffcc00, #ff9900);
+      color: #000;
+      padding: 50px;
+      text-align: center;
+    }
+    .welcome h1 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+    .welcome p {
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+    .login-box {
+      flex: 1;
+      padding: 40px;
+    }
+    .login-box h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .login-box input {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .login-box button {
+      width: 100%;
+      padding: 14px;
+      background: #ffcc00;
+      color: #000;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .login-box button:hover {
+      background: #ff9900;
+    }
+    .login-links {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    .login-links a {
+      text-decoration: none;
+      color: #ff9900;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="welcome">
+      <h1>Welcome to Lamborghini Showcase</h1>
+      <p>Login to explore the stunning world of Lamborghini Aventador and more.</p>
+    </div>
+    <div class="login-box">
+      <h2>Login</h2>
+      <form id="loginForm">
+        <input type="text" id="username" placeholder="User Name" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <div>
+          <input type="checkbox" id="remember">
+          <label for="remember"> Remember me</label>
+        </div>
+        <button type="submit">LOGIN</button>
+      </form>
+      <div class="login-links">
+        <a href="#">New User? Signup</a>
+        <a href="#">Forgot Password?</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      let user = document.getElementById("username").value;
+      let pass = document.getElementById("password").value;
+
+      // Dummy credentials (change later if needed)
+      if(user === "admin" && pass === "1234"){  
+          window.location.href = "home.html"; // go to Lamborghini site
+      } else {
+          alert("Invalid Username or Password!");
+      }
+    });
+  </script>
+</body>
+</html>
